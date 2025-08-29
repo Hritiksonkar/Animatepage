@@ -2,6 +2,7 @@ import { useGSAP } from '@gsap/react'
 import ProjectCard from '../components/projects/ProjectCard'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/all'
+import { useRef, useEffect } from 'react'
 
 
 const Projects = () => {
@@ -20,25 +21,48 @@ const Projects = () => {
 
   gsap.registerPlugin(ScrollTrigger)
 
+  const headingRef = useRef(null)
+
   useGSAP(function () {
+    // Animate project cards with scale, opacity, and stagger on scroll
     gsap.from('.hero', {
-      height: '100px',
-      stagger: {
-        amount: 0.4
-      },
+      opacity: 0,
+      scale: 0.92,
+      y: 60,
+      stagger: 0.2,
+      duration: 1.2,
+      ease: 'power3.out',
       scrollTrigger: {
         trigger: '.lol',
-        start: 'top 100%',
+        start: 'top 90%',
         end: 'top -150%',
         scrub: true
       }
     })
   })
 
+  useEffect(() => {
+    // Animate heading on mount
+    if (headingRef.current) {
+      headingRef.current.style.opacity = 0
+      headingRef.current.style.transform = 'translateY(40px)'
+      setTimeout(() => {
+        headingRef.current.style.transition = 'opacity 1.2s cubic-bezier(.77,0,.18,1), transform 1.2s cubic-bezier(.77,0,.18,1)'
+        headingRef.current.style.opacity = 1
+        headingRef.current.style.transform = 'translateY(0)'
+      }, 200)
+    }
+  }, [])
+
   return (
     <div className='lg:p-8 p-3 mb-[100vh]'>
       <div className='pt-[30vh] lg:pt-[45vh]'>
-        <h2 className='font-[font2] text-[10vw] lg:text-[7vw] uppercase text-center lg:text-left transition-all duration-500'>Projets</h2>
+        <h2
+          ref={headingRef}
+          className='font-[font2] text-[10vw] lg:text-[7vw] uppercase text-center lg:text-left transition-all duration-500'
+        >
+          Projets
+        </h2>
       </div>
       <div className='lg:mt-10 mt-6 lol grid grid-cols-1 lg:grid-cols-2 gap-6'>
         {projects.map(function (elem, idx) {
