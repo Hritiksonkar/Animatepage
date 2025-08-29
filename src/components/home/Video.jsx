@@ -13,7 +13,8 @@ const Video = () => {
   }, [])
   return (
     <div className='h-full w-full'>
-      <video ref={videoRef} className='h-full w-full object-cover' autoPlay loop muted src="../../../public/video.mp4"></video>
+      {/* Use absolute path for public assets */}
+      <video ref={videoRef} className='h-full w-full object-cover' autoPlay loop muted src="/video.mp4"></video>
     </div>
   )
 }
